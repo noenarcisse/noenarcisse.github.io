@@ -89,10 +89,10 @@ const languages: string[] = [
 const progLanguages: Map<string, Icon> = new Map([
     ["C#", baseLangUrl + "cs.png"],
     ["Go", baseLangUrl + "go.png"],
+    ["Typescript", baseLangUrl + "ts.png"],
     ["Python", baseLangUrl + "py.png"],
     ["SQL", baseLangUrl + "sql.png"],
     ["Nim", baseLangUrl + "nim.png"],
-    ["Typescript", baseLangUrl + "ts.png"],
     // ["Javascript", baseLangUrl + ""],
     ["HTML", baseLangUrl + "html.png"],
     ["CSS", baseLangUrl + "css.png"],

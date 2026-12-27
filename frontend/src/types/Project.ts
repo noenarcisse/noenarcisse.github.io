@@ -14,6 +14,7 @@ export interface Project
     logo:string;
     color:string;
     backgroundImage:string;
+    bgAlign:string;
 }
 
 
@@ -38,6 +39,7 @@ export interface ProjectData {
     logo?:string;
     color?:string;
     imgbg?:string;
+    bgAlign?:string;
 }
 
 /**
