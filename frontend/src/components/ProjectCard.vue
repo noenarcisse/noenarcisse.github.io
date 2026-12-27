@@ -16,7 +16,7 @@ const projectPath = computed(() => `/project/${props.project.url.toLowerCase()}`
 <template>
     <RouterLink :to="projectPath" class="project-card-link">
         <div class="container-project" :style="{ borderColor: project.color || undefined }">
-            <div class="project-logo" :style="{ backgroundImage: 'url(/images/' + project.imgbg + ')' }">
+            <div class="project-logo" :style="{ backgroundImage: 'url(/images/' + project.imgbg + ')', backgroundPosition : project.bgAlign }">
                 <div class="colored-glass" :style="{ backgroundColor: project.color || undefined }">
                     <div class="project-logo-media">
                         <img :src="'images/projects/' + project.logo" :alt="project.title" />
@@ -71,6 +71,9 @@ const projectPath = computed(() => `/project/${props.project.url.toLowerCase()}`
 
 .project-logo {
     flex: 5;
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+    /* background-position: center; */
 }
 
 .colored-glass {

@@ -29,7 +29,7 @@ const stackItems = computed(() =>
         <Loader />
     </div>
     <div v-else-if="project" class="container-project">
-        <div class="project-logo" :style="{ backgroundImage: 'url(/images/' + project.imgbg + ')' }">
+        <div class="project-logo" :style="{ backgroundImage: 'url(/images/' + project.imgbg + ')', backgroundPosition : project.bgAlign  }">
             <div class="colored-glass" :style="{ backgroundColor: project.color || undefined }">
                 <div class="logo"><img :src="'images/projects/' + project.logo" /></div>
                 <div class="title">{{ project.title }}</div>
@@ -77,11 +77,24 @@ const stackItems = computed(() =>
 
 .project-logo {
     flex: 3;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+    .project-logo {
+        flex: 3;
+        background-size: auto 100%;
+        background-repeat: no-repeat;
+    }
 }
 
 .colored-glass {
     display: flex;
     flex-direction: column;
+
+    padding-top : 2em;
+
     width: 100%;
     height: 100%;
     background: rgba(105, 14, 110, 0.858);
@@ -134,6 +147,8 @@ const stackItems = computed(() =>
 .page-content :deep(img),
 .page-content :deep(video) {
     max-width: 100%;
+    border: 1px solid rgb(66, 66, 66);
+    border-radius: 4px;
 }
 
 @media (min-width: 768px) {
@@ -156,7 +171,7 @@ const stackItems = computed(() =>
 h1 {
     padding-bottom: 10px;
 
-    max-width: 50%;
+    max-width: 100%;
     border-bottom: 1px solid var(--yellow);
 
     color: var(--white);
@@ -165,13 +180,16 @@ h1 {
     font-weight: 100;
 }
 
-h2 {
-    margin-top: 15px;
-    margin-bottom: 10px;
-
+.page-content :deep(h2) {
+    margin:0px;
     font-family: 'trebuchet ms', sans-serif;
     font-size: 20px;
     font-weight: 100;
+}
+
+.page-content :deep(ul) {
+    margin : 0px;
+    line-height: .8em;
 }
 
 a,

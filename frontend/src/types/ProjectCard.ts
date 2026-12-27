@@ -11,6 +11,7 @@ export type ProjectCardData = {
     logo: string;
     color: string;
     imgbg: string;
+    bgAlign: string;
 }
 
 export type ProjectCardRow = {
@@ -25,6 +26,7 @@ export type ProjectCardRow = {
     logo?: string;
     color?: string;
     imgbg?: string;
+    bgAlign?: string;
 }
 
 export function isProjectCard(row: unknown): row is ProjectCardRow {
@@ -37,8 +39,11 @@ export function isProjectCard(row: unknown): row is ProjectCardRow {
         'stack' in row && typeof row.stack === 'string' &&
         'logo' in row && typeof row.logo === 'string' &&
         'color' in row && typeof row.color === 'string' &&
-        'imgbg' in row && typeof row.imgbg === 'string' &&
+
         'isShown' in row && (Number(row.isShown) === 0 || Number(row.isShown) === 1) &&
-        'isShownDev' in row && (Number(row.isShownDev) === 0 || Number(row.isShownDev) === 1)
+        'isShownDev' in row && (Number(row.isShownDev) === 0 || Number(row.isShownDev) === 1) &&
+
+        'imgbg' in row && typeof row.imgbg === 'string' &&
+        'bgAlign' in row && typeof row.imgbg === 'string'
     );
 }

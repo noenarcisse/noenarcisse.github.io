@@ -54,7 +54,8 @@ Papa.parse(GOOGLESHEET_URL_BODY + fileToUse,
                     isShownDev: Boolean(Number(row.isShownDev)),
                     logo: row.logo || 'unitylogowhite.png',
                     color: row.color || 'black',
-                    imgbg: row.imgbg || 'copypasta_screen.jpg'
+                    imgbg: row.imgbg || 'copypasta_screen.jpg',
+                    bgAlign : row.bgAlign || 'center'
                 }))
 
             data.isDataLoaded = true;
